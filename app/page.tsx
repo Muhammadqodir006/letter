@@ -72,4 +72,98 @@ export default function Home() {
       setSending(false);
     }
   };
+
+  return (
+    <main className="wrap">
+      {stage === "envelope" && (
+        <div className="center">
+          <div className={`envelope ${opened ? "open" : ""}`} onClick={openEnvelope}>
+          <div className="flat" />
+          <div className="heart">💌</div>
+        </div>
+        <p className="hint">I have a letter for you click to open 👆</p>
+        </div>
+      )}
+
+      {stage === "letter" && (
+        <div className="card">
+          <h1 className="title">{GIRL_NAME}, letter for you 💌</h1>
+          <p className="letter">{typed}</p>
+
+          {typingDone && (
+            <div className="buttons">
+              <button
+                className="btn yes"
+                style={{ transform: `scale(${yesScale})`}}
+                onClick={() => setStage("plan")}>Yes 💖</button>
+                <button
+                  className="btn no"
+                  style={{ transform: `translate(${noPos.x}px, ${noPos.y}px)`}}
+                  onPointerEnter={dodge}
+                  onClick={dodge}>No&apos;q</button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {stage === "plan" && (
+        <div className="card">
+          <h1 className="title">Amazing! 🥰</h1>
+          <p className="sub">Let's arrange a date and place!</p>
+
+          <p className="label">Day</p>
+          <div className="chips">
+            {DAYS.map((d) => (
+              <button 
+              key={d}
+              className={`chip ${day === d ? "active" : ""}`}
+              onClick={() => setDay(d)}>{d}</button>
+            ))}
+          </div>
+
+          <p className="label">Time</p>
+          <input
+          className="input"
+          type="time"
+          value={time}
+          onChange={(e) => setTime(e.target.value)} />
+
+          <p className="label">Place</p>
+          <div className="chips">
+            {PLACE.map((p) => (
+              <button 
+              key={p}
+              className={`chip ${place === p ? "active" : ""}`}
+              onClick={() => setPlace(p)}>{p}</button>
+            ))}
+          </div>
+
+          <p className="label">Note (optional)</p>
+          <textarea
+          className="input"
+          rows={2}
+          maxLength={300}
+          placeholder="Write a letter if you want..."
+          value={note}
+          onChange={(e) => setNote(e.target.value)} />
+
+          {error && <p className="error">{error}</p>}
+
+          <button className="btn yes full"
+          onClick={send}
+          disabled={sending}>
+            {sending ? "Sending..." : "Send 💖"}
+          </button>
+        </div>
+      )}
+
+      {stage === "done" && (
+        <div className="card center">
+          <div className="big">🎉</div>
+          <h1 className="title">Deal!</h1>
+          <p className="sub">{day}, time {time}, {place}. 💖</p>
+        </div>
+      )}
+    </main>
+  );
 }
